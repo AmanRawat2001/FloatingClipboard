@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">FloatingClipboard</string>
+    <string name="floating_bubble_desc">Floating clipboard button</string>
 </resources>

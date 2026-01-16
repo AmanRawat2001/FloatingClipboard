@@ -1,97 +1,186 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Floating Clipboard - Android App
 
-# Getting Started
+An Android-only React Native application that provides quick clipboard access through a floating overlay button.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- ✅ **Floating Overlay Button**: A draggable bubble that stays on top of other apps
+- ✅ **Quick Data Access**: Store up to 50+ data items (name, phone, vehicle number, etc.)
+- ✅ **One-Tap Copy**: Tap the floating button from any app to copy data to clipboard
+- ✅ **Bottom Sheet UI**: Clean, intuitive interface for selecting data
+- ✅ **Persistent Storage**: Data is saved locally using AsyncStorage
+- ✅ **Easy Management**: Add, edit, and delete data items from the main app
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## How It Works
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+1. **Setup**: Add your frequently used data (name, phone number, vehicle number, etc.) in the app
+2. **Activate**: Start the floating button service (requires overlay permission)
+3. **Use Anywhere**: The floating button appears on top of all apps
+4. **Quick Copy**: Tap the floating button → Select data → It's copied to clipboard → Paste anywhere
 
-```sh
-# Using npm
-npm start
+## Prerequisites
 
-# OR using Yarn
-yarn start
+- Node.js >= 20
+- Android SDK
+- React Native development environment set up
+- An Android device or emulator
+
+## Installation
+
+1. **Navigate to the project folder**:
+   ```bash
+   cd /Users/amanrawat/Personal/reactnative/FloatingClipboard
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Start Metro bundler**:
+   ```bash
+   npm start
+   ```
+
+4. **Run on Android** (in a new terminal):
+   ```bash
+   npm run android
+   ```
+
+## First-Time Setup
+
+1. **Grant Overlay Permission**:
+   - When you first tap "Start Floating Button", the app will request overlay permission
+   - Tap "Grant Permission" and enable "Display over other apps"
+   - Return to the app and tap "Start Floating Button" again
+
+2. **Add Your Data**:
+   - Tap "+ Add New" to create data items
+   - Enter a label (e.g., "Phone Number", "Email", "Vehicle Plate")
+   - Enter the value (the actual data to copy)
+   - Tap "Save"
+
+3. **Start Using**:
+   - Tap "▶️ Start Floating Button"
+   - Minimize the app
+   - You'll see a blue circular button on your screen
+   - Drag it anywhere you like
+
+## Usage
+
+### From Other Apps:
+
+1. Open any app (WhatsApp, Gmail, Browser, etc.)
+2. Tap on a text input field
+3. Tap the floating blue button
+4. Select the data you want to copy
+5. The data is copied to clipboard
+6. Paste it into the input field
+
+### Managing Data:
+
+- **Add**: Tap "+ Add New" button
+- **Edit**: Tap "Edit" on any data item
+- **Delete**: Tap "Delete" on any data item
+- **Stop Service**: Tap "🛑 Stop Floating Button" to remove the overlay
+
+## Project Structure
+
+```
+FloatingClipboard/
+├── android/
+│   └── app/
+│       └── src/
+│           └── main/
+│               ├── java/com/floatingclipboard/
+│               │   ├── FloatingBubbleService.kt      # Foreground service for overlay
+│               │   ├── FloatingBubbleModule.kt       # React Native bridge
+│               │   ├── FloatingBubblePackage.kt      # Native module package
+│               │   ├── MainActivity.kt               # Main activity
+│               │   └── MainApplication.kt            # Application class
+│               └── res/
+│                   ├── layout/
+│                   │   └── floating_bubble.xml       # Bubble layout
+│                   └── drawable/
+│                       ├── bubble_background.xml     # Bubble background
+│                       └── bubble_icon.xml           # Bubble icon
+├── src/
+│   ├── App.tsx                                       # Main React component
+│   ├── components/
+│   │   └── DataBottomSheet.tsx                       # Bottom sheet component
+│   ├── modules/
+│   │   └── FloatingBubbleModule.ts                   # Native module TypeScript interface
+│   └── services/
+│       └── DataService.ts                            # Data storage service
+├── App.tsx                                           # Root component
+├── package.json
+└── README.md
 ```
 
-## Step 2: Build and run your app
+## Key Technologies
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+- **React Native 0.83.1**: Core framework
+- **Kotlin**: Native Android code
+- **@gorhom/bottom-sheet**: Bottom sheet UI component
+- **@react-native-async-storage/async-storage**: Local data storage
+- **@react-native-clipboard/clipboard**: Clipboard operations
+- **react-native-reanimated**: Smooth animations
+- **react-native-gesture-handler**: Touch gestures
 
-### Android
+## Permissions
 
-```sh
-# Using npm
-npm run android
+- **SYSTEM_ALERT_WINDOW**: Required for displaying overlay window
+- **FOREGROUND_SERVICE**: Required for running persistent service
+- **FOREGROUND_SERVICE_SPECIAL_USE**: Android 14+ requirement
 
-# OR using Yarn
-yarn android
+## Important Notes
+
+- ⚠️ **Android Only**: This app is designed specifically for Android
+- ⚠️ **Overlay Permission**: Users must manually grant overlay permission
+- ⚠️ **Battery**: The floating service runs as a foreground service to minimize battery impact
+- ⚠️ **Data Limit**: While there's no hard limit, keeping it to ~50 items is recommended for performance
+
+## Troubleshooting
+
+### Floating button not appearing:
+1. Check if overlay permission is granted in Settings > Apps > FloatingClipboard > Display over other apps
+2. Make sure the service is started (green button shows "Stop Floating Button")
+3. Try stopping and starting the service again
+
+### App crashes on start:
+1. Clean and rebuild: `cd android && ./gradlew clean && cd ..`
+2. Run: `npm run android`
+
+### Bottom sheet not opening:
+1. Make sure you have data items added
+2. Check that the app is still running in the background
+3. Try reopening the app
+
+## Building APK
+
+To build a release APK:
+
+```bash
+cd android
+./gradlew assembleRelease
 ```
 
-### iOS
+The APK will be located at:
+`android/app/build/outputs/apk/release/app-release.apk`
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+## Future Enhancements
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+- [ ] Categories/folders for organizing data
+- [ ] Import/export data functionality
+- [ ] Search functionality in bottom sheet
+- [ ] Custom bubble colors and icons
+- [ ] Quick edit from bottom sheet
+- [ ] Usage statistics
 
-```sh
-bundle install
-```
+## License
 
-Then, and every time you update your native dependencies, run:
+This project is open source and available for personal and commercial use.
 
-```sh
-bundle exec pod install
-```
+## Support
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+For issues or questions, please create an issue in the project repository.
